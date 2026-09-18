@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="100%" height="100%">
+  <defs>
+    <filter id="subtleShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.08" />
+    </filter>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#16a34a" />
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#ef4444" />
+    </marker>
+  </defs>
+
+  <rect x="10" y="10" width="780" height="360" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Left: Traditional (Tight Coupling) -->
+  <g transform="translate(40, 40)">
+    <rect x="0" y="0" width="330" height="260" rx="12" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.5" filter="url(#subtleShadow)"/>
+    <rect x="0" y="0" width="330" height="40" rx="12" fill="#e11d48"/>
+    <text x="165" y="25" font-family="'Plus Jakarta Sans', sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">❌ Traditional: Tight Coupling</text>
+
+    <g transform="translate(20, 60)">
+      <rect x="0" y="0" width="120" height="60" rx="8" fill="#ffffff" stroke="#fda4af"/>
+      <text x="60" y="28" font-family="sans-serif" font-size="12" font-weight="700" fill="#9f1239" text-anchor="middle">Car Class</text>
+      <text x="60" y="46" font-family="'JetBrains Mono', monospace" font-size="10" fill="#881337" text-anchor="middle">new Engine()</text>
+
+      <path d="M 125 30 L 165 30" fill="none" stroke="#ef4444" stroke-width="2" marker-end="url(#arrowRed)" />
+
+      <rect x="170" y="0" width="120" height="60" rx="8" fill="#ffffff" stroke="#fda4af"/>
+      <text x="230" y="28" font-family="sans-serif" font-size="12" font-weight="700" fill="#9f1239" text-anchor="middle">GasEngine</text>
+      <text x="230" y="46" font-family="'JetBrains Mono', monospace" font-size="10" fill="#881337" text-anchor="middle">Hardcoded!</text>
+    </g>
+
+    <text x="165" y="170" font-family="sans-serif" font-size="12" font-weight="600" fill="#be123c" text-anchor="middle">• Cannot change to ElectricEngine without altering Car</text>
+    <text x="165" y="195" font-family="sans-serif" font-size="12" font-weight="600" fill="#be123c" text-anchor="middle">• Impossible to mock in isolated unit tests</text>
+    <text x="165" y="220" font-family="sans-serif" font-size="12" font-weight="600" fill="#be123c" text-anchor="middle">• Brittle and high maintenance cost</text>
+  </g>
+
+  <!-- Right: Dependency Injection (Loose Coupling) -->
+  <g transform="translate(430, 40)">
+    <rect x="0" y="0" width="330" height="260" rx="12" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5" filter="url(#subtleShadow)"/>
+    <rect x="0" y="0" width="330" height="40" rx="12" fill="#16a34a"/>
+    <text x="165" y="25" font-family="'Plus Jakarta Sans', sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">✅ Spring: Dependency Injection</text>
+
+    <g transform="translate(20, 60)">
+      <!-- External Injector -->
+      <rect x="85" y="0" width="120" height="35" rx="6" fill="#15803d"/>
+      <text x="145" y="22" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">Spring IoC Container</text>
+      
+      <path d="M 145 38 L 145 70" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+      <rect x="10" y="75" width="115" height="55" rx="8" fill="#ffffff" stroke="#86efac"/>
+      <text x="67" y="98" font-family="sans-serif" font-size="12" font-weight="700" fill="#166534" text-anchor="middle">Car Class</text>
+      <text x="67" y="116" font-family="'JetBrains Mono', monospace" font-size="10" fill="#15803d" text-anchor="middle">Engine engine;</text>
+
+      <rect x="165" y="75" width="115" height="55" rx="8" fill="#ffffff" stroke="#86efac"/>
+      <text x="222" y="98" font-family="sans-serif" font-size="12" font-weight="700" fill="#166534" text-anchor="middle">&lt;&lt;Engine&gt;&gt;</text>
+      <text x="222" y="116" font-family="'JetBrains Mono', monospace" font-size="10" fill="#15803d" text-anchor="middle">Interface</text>
+    </g>
+
+    <text x="165" y="170" font-family="sans-serif" font-size="12" font-weight="600" fill="#15803d" text-anchor="middle">• Inject GasEngine, ElectricEngine, or MockEngine</text>
+    <text x="165" y="195" font-family="sans-serif" font-size="12" font-weight="600" fill="#15803d" text-anchor="middle">• 100% testable using Mockito in JUnit</text>
+    <text x="165" y="220" font-family="sans-serif" font-size="12" font-weight="600" fill="#15803d" text-anchor="middle">• High cohesion, loose coupling, pluggable</text>
+  </g>
+
+  <!-- Bottom Bar -->
+  <rect x="150" y="320" width="500" height="34" rx="17" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="400" y="342" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="600" fill="#334155" text-anchor="middle">
+    <tspan fill="#16a34a" font-weight="800">Best Practice:</tspan> Prefer Constructor Injection with <tspan font-family="'JetBrains Mono', monospace">final</tspan> fields for immutability
+  </text>
+</svg>

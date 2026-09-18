@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="100%" height="100%">
+  <defs>
+    <linearGradient id="toolsGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#15803d" />
+      <stop offset="100%" stop-color="#166534" />
+    </linearGradient>
+    <filter id="subtleShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <rect x="10" y="10" width="780" height="400" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Title -->
+  <text x="400" y="45" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="18" font-weight="800" fill="#0f172a" text-anchor="middle">Spring Tools 4 (STS 4) &amp; Developer Ecosystem</text>
+  <text x="400" y="68" font-family="sans-serif" font-size="13" fill="#64748b" text-anchor="middle">Next-Generation Tooling for Spring Framework &amp; Spring Boot Development</text>
+
+  <!-- 3 Pillars: IDE Environments -->
+  <g transform="translate(40, 95)">
+    <!-- Eclipse STS 4 -->
+    <rect x="0" y="0" width="220" height="150" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#subtleShadow)"/>
+    <rect x="0" y="0" width="220" height="36" rx="12" fill="#2c3e50"/>
+    <text x="110" y="23" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Spring Tools 4 for Eclipse</text>
+    <text x="110" y="65" font-family="sans-serif" font-size="11" font-weight="700" fill="#16a34a" text-anchor="middle">Full-Featured IDE Distribution</text>
+    <text x="110" y="90" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="middle">• Complete standalone package</text>
+    <text x="110" y="110" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="middle">• Built-in Boot Dashboards</text>
+    <text x="110" y="130" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="middle">• Deep JDT Language Server</text>
+
+    <!-- VS Code -->
+    <rect x="250" y="0" width="220" height="150" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#subtleShadow)"/>
+    <rect x="250" y="0" width="220" height="36" rx="12" fill="#007acc"/>
+    <text x="360" y="23" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Spring Tools for VS Code</text>
+    <text x="360" y="65" font-family="sans-serif" font-size="11" font-weight="700" fill="#16a34a" text-anchor="middle">Lightweight Extension Pack</text>
+    <text x="360" y="90" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="middle">• Spring Boot Tools extension</text>
+    <text x="360" y="110" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="middle">• Fast startup &amp; code actions</text>
+    <text x="360" y="130" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="middle">• Embedded Language Server</text>
+
+    <!-- Cursor & Theia -->
+    <rect x="500" y="0" width="220" height="150" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#subtleShadow)"/>
+    <rect x="500" y="0" width="220" height="36" rx="12" fill="#4f46e5"/>
+    <text x="610" y="23" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Cursor &amp; Theia (AI-Ready)</text>
+    <text x="610" y="65" font-family="sans-serif" font-size="11" font-weight="700" fill="#16a34a" text-anchor="middle">Next-Gen AI &amp; Cloud</text>
+    <text x="610" y="90" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="middle">• Embedded MCP Server</text>
+    <text x="610" y="110" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="middle">• Rich context for AI assistants</text>
+    <text x="610" y="130" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="middle">• Cloud IDE compatible</text>
+  </g>
+
+  <!-- 4 Core Capabilities at bottom -->
+  <g transform="translate(40, 265)">
+    <rect x="0" y="0" width="170" height="100" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="85" y="28" font-family="sans-serif" font-size="12" font-weight="800" fill="#166534" text-anchor="middle">⚡ Spring Aware</text>
+    <text x="85" y="52" font-family="sans-serif" font-size="10" fill="#334155" text-anchor="middle">Deep understanding of</text>
+    <text x="85" y="68" font-family="sans-serif" font-size="10" fill="#334155" text-anchor="middle">Beans, injections,</text>
+    <text x="85" y="84" font-family="sans-serif" font-size="10" fill="#334155" text-anchor="middle">&amp; annotations</text>
+
+    <rect x="183" y="0" width="170" height="100" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="268" y="28" font-family="sans-serif" font-size="12" font-weight="800" fill="#166534" text-anchor="middle">🚀 Initializr Built-in</text>
+    <text x="268" y="52" font-family="sans-serif" font-size="10" fill="#334155" text-anchor="middle">Bootstrap new projects</text>
+    <text x="268" y="68" font-family="sans-serif" font-size="10" fill="#334155" text-anchor="middle">directly inside the IDE</text>
+    <text x="268" y="84" font-family="sans-serif" font-size="10" fill="#334155" text-anchor="middle">via start.spring.io</text>
+
+    <rect x="366" y="0" width="170" height="100" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="451" y="28" font-family="sans-serif" font-size="12" font-weight="800" fill="#166534" text-anchor="middle">🔍 Smart Navigation</text>
+    <text x="451" y="52" font-family="sans-serif" font-size="10" fill="#334155" text-anchor="middle">Jump between Request</text>
+    <text x="451" y="68" font-family="sans-serif" font-size="10" fill="#334155" text-anchor="middle">Mappings, Beans,</text>
+    <text x="451" y="84" font-family="sans-serif" font-size="10" fill="#334155" text-anchor="middle">&amp; configurations</text>
+
+    <rect x="550" y="0" width="170" height="100" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="635" y="28" font-family="sans-serif" font-size="12" font-weight="800" fill="#166534" text-anchor="middle">📊 Live Data Hovers</text>
+    <text x="635" y="52" font-family="sans-serif" font-size="10" fill="#334155" text-anchor="middle">Inspect running Boot</text>
+    <text x="635" y="68" font-family="sans-serif" font-size="10" fill="#334155" text-anchor="middle">apps, active profiles,</text>
+    <text x="635" y="84" font-family="sans-serif" font-size="10" fill="#334155" text-anchor="middle">&amp; wired beans live</text>
+  </g>
+</svg>

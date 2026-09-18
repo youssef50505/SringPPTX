@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="100%" height="100%">
+  <defs>
+    <linearGradient id="springGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6db33f" />
+      <stop offset="100%" stop-color="#3e8e24" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f8fafc" />
+    </linearGradient>
+    <filter id="subtleShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.08" />
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#16a34a" />
+    </marker>
+    <marker id="arrowDark" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#475569" />
+    </marker>
+  </defs>
+
+  <!-- Background container -->
+  <rect x="10" y="10" width="780" height="400" rx="16" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5"/>
+
+  <!-- Left: Inputs -->
+  <g transform="translate(40, 60)">
+    <!-- POJO Classes -->
+    <rect x="0" y="0" width="200" height="110" rx="12" fill="url(#cardGrad)" stroke="#cbd5e1" stroke-width="1.5" filter="url(#subtleShadow)"/>
+    <rect x="0" y="0" width="200" height="32" rx="12" fill="#e2e8f0"/>
+    <text x="100" y="21" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">Application Classes (POJOs)</text>
+    <circle cx="20" cy="55" r="4" fill="#6db33f"/>
+    <text x="32" y="59" font-family="sans-serif" font-size="12" fill="#475569">@Service / @Component</text>
+    <circle cx="20" cy="80" r="4" fill="#6db33f"/>
+    <text x="32" y="84" font-family="sans-serif" font-size="12" fill="#475569">@Repository / Models</text>
+
+    <!-- Configuration Metadata -->
+    <rect x="0" y="150" width="200" height="110" rx="12" fill="url(#cardGrad)" stroke="#cbd5e1" stroke-width="1.5" filter="url(#subtleShadow)"/>
+    <rect x="0" y="150" width="200" height="32" rx="12" fill="#e2e8f0"/>
+    <text x="100" y="171" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">Configuration Metadata</text>
+    <circle cx="20" cy="205" r="4" fill="#10b981"/>
+    <text x="32" y="209" font-family="sans-serif" font-size="12" fill="#475569">Java Annotations (@Bean)</text>
+    <circle cx="20" cy="230" r="4" fill="#10b981"/>
+    <text x="32" y="234" font-family="sans-serif" font-size="12" fill="#475569">XML or Properties files</text>
+  </g>
+
+  <!-- Arrows from Inputs to Container -->
+  <path d="M 245 115 L 295 160" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arrow)" />
+  <path d="M 245 265 L 295 220" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arrow)" />
+
+  <!-- Center: Spring IoC Container -->
+  <g transform="translate(305, 50)">
+    <rect x="0" y="0" width="230" height="280" rx="16" fill="url(#cardGrad)" stroke="#16a34a" stroke-width="2" filter="url(#subtleShadow)"/>
+    
+    <!-- Header banner -->
+    <rect x="0" y="0" width="230" height="48" rx="16" fill="url(#springGrad)"/>
+    <text x="115" y="30" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="15" font-weight="800" fill="#ffffff" text-anchor="middle">Spring IoC Container</text>
+    <text x="115" y="44" font-family="sans-serif" font-size="10" font-weight="600" fill="#dcfce7" text-anchor="middle">ApplicationContext / BeanFactory</text>
+
+    <!-- Inside Container Components -->
+    <g transform="translate(15, 60)">
+      <rect x="0" y="0" width="200" height="45" rx="8" fill="#dcfce7" stroke="#86efac"/>
+      <text x="100" y="22" font-family="sans-serif" font-size="12" font-weight="700" fill="#166534" text-anchor="middle">1. Bean Instantiation</text>
+      <text x="100" y="37" font-family="sans-serif" font-size="10" fill="#15803d" text-anchor="middle">Reflectively creates instances</text>
+
+      <rect x="0" y="55" width="200" height="45" rx="8" fill="#dcfce7" stroke="#86efac"/>
+      <text x="100" y="77" font-family="sans-serif" font-size="12" font-weight="700" fill="#166534" text-anchor="middle">2. Dependency Wiring (DI)</text>
+      <text x="100" y="92" font-family="sans-serif" font-size="10" fill="#15803d" text-anchor="middle">Injects required beans</text>
+
+      <rect x="0" y="110" width="200" height="45" rx="8" fill="#dcfce7" stroke="#86efac"/>
+      <text x="100" y="132" font-family="sans-serif" font-size="12" font-weight="700" fill="#166534" text-anchor="middle">3. Lifecycle &amp; AOP Interceptors</text>
+      <text x="100" y="147" font-family="sans-serif" font-size="10" fill="#15803d" text-anchor="middle">@PostConstruct / Proxies</text>
+
+      <rect x="0" y="165" width="200" height="38" rx="8" fill="#15803d"/>
+      <text x="100" y="189" font-family="sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">Ready-to-Use Bean Registry</text>
+    </g>
+  </g>
+
+  <!-- Arrow from Container to Output -->
+  <path d="M 540 190 L 595 190" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arrow)" />
+
+  <!-- Right: Ready Application -->
+  <g transform="translate(605, 75)">
+    <rect x="0" y="0" width="160" height="230" rx="14" fill="url(#cardGrad)" stroke="#16a34a" stroke-width="1.5" filter="url(#subtleShadow)"/>
+    <rect x="0" y="0" width="160" height="36" rx="14" fill="#166534"/>
+    <text x="80" y="23" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Configured App</text>
+    
+    <g transform="translate(15, 55)">
+      <!-- Managed Bean 1 -->
+      <rect x="0" y="0" width="130" height="40" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-dasharray="3,3"/>
+      <text x="65" y="24" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">userController</text>
+
+      <path d="M 65 42 L 65 58" fill="none" stroke="#22c55e" stroke-width="1.5" marker-end="url(#arrow)" />
+
+      <!-- Managed Bean 2 -->
+      <rect x="0" y="60" width="130" height="40" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-dasharray="3,3"/>
+      <text x="65" y="84" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">userService</text>
+
+      <path d="M 65 102 L 65 118" fill="none" stroke="#22c55e" stroke-width="1.5" marker-end="url(#arrow)" />
+
+      <!-- Managed Bean 3 -->
+      <rect x="0" y="120" width="130" height="40" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-dasharray="3,3"/>
+      <text x="65" y="144" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">userRepository</text>
+    </g>
+  </g>
+
+  <!-- Bottom key benefit badge -->
+  <rect x="180" y="355" width="440" height="34" rx="17" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="400" y="377" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12" font-weight="600" fill="#1e293b" text-anchor="middle">
+    <tspan fill="#16a34a" font-weight="800">Core Principle:</tspan> Don't call us, we'll call you (The Hollywood Principle)
+  </text>
+</svg>

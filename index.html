@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spring Framework &amp; Spring Boot | Unit 13 - NTG ATS</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="assets/images/spring_logo.png">
+</head>
+<body>
+
+  <!-- Progress Bar -->
+  <div class="progress-bar-container">
+    <div class="progress-bar-fill" id="progressBar"></div>
+  </div>
+
+
+
+  <!-- Floating Side Arrows -->
+  <button class="floating-arrow prev" id="btnPrev" title="Previous Slide (←)">&larr;</button>
+  <button class="floating-arrow next" id="btnNext" title="Next Slide (→ or Space)">&rarr;</button>
+
+
+  <!-- Presentation Stage (16:9 Canvas) -->
+  <main class="presentation-stage">
+    <div class="slide-deck">
+
+      <!-- ====================================================================
+           SLIDE 1: COVER SLIDE (MINIMALIST BOLD DESIGN)
+           Belal Soliman FIRST, then Youssef Hassan, Side-by-Side!
+           Huge bold green SPRING title. No avatar circles, no clutter.
+           ==================================================================== -->
+      <section class="slide active" id="slide0">
+        <div class="hero-container">
+          <!-- Top Info Badge -->
+          <div class="hero-top-info">
+            <img src="assets/images/ntg_logo.png" alt="NTG Logo">
+            <img src="assets/images/ats_logo.jpeg" alt="ATS Logo">
+            <span>NTG Applied Technology Schools • Unit 13: Advanced Software Development</span>
+          </div>
+
+          <!-- Center Content: Presenters & Huge SPRING Title -->
+          <div class="hero-center-content">
+            <!-- Presenters Side by Side (Belal FIRST, then Youssef) -->
+            <div class="hero-presenters-row">
+              <span class="hero-presenter-name">Belal Soliman</span>
+              <span class="hero-presenters-divider">•</span>
+              <span class="hero-presenter-name">Youssef Hassan</span>
+            </div>
+
+            <!-- Big Bold Green SPRING Title -->
+            <h1 class="hero-spring-mega">SPRING</h1>
+            <h2 class="hero-spring-submega">FRAMEWORK &amp; SPRING BOOT</h2>
+
+            <p class="hero-spring-desc">
+              Core Concepts, Architectural Foundations, Inversion of Control, Dependency Injection, Aspect-Oriented Programming, and Developer Tooling.
+            </p>
+          </div>
+
+          <!-- Bottom Actions -->
+          <div class="hero-bottom-actions">
+            <button class="hero-start-button" id="btnHeroStart">
+              <span>Start Presentation &rarr;</span>
+            </button>
+            <button class="subslide-zoom-btn" id="btnHeroDeepDive">
+              <span>Curriculum Scope &amp; Outcomes</span>
+              <kbd>D</kbd>
+            </button>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ====================================================================
+           SLIDE 2: OVERVIEW & EVOLUTION TO SPRING BOOT (SPACIOUS & CLEAN)
+           ==================================================================== -->
+      <section class="slide" id="slide1">
+        <div class="slide-header-bar">
+          <div class="slide-title-group">
+            <h2>Overview of Spring Framework &amp; The Evolution to Spring Boot</h2>
+            <p>From early J2EE architectural complexity to modern lightweight microservices (Lesson 1 • TPK 52)</p>
+          </div>
+          <div class="slide-header-actions">
+            <button class="subslide-zoom-btn trigger-deep-dive">
+              <span>Deep Dive &amp; History</span>
+              <kbd>D</kbd>
+            </button>
+            <span class="slide-badge-num">02 / 05</span>
+          </div>
+        </div>
+
+        <div class="slide-columns-grid">
+          <!-- Left Column: Spacious Concepts -->
+          <div class="concept-cards-column">
+            <div class="spacious-card">
+              <div class="card-heading">
+                <span class="card-num-badge">1</span>
+                <span>The Spring Framework (2003)</span>
+              </div>
+              <p class="card-description">
+                Created by <strong>Rod Johnson</strong> as a simpler, POJO-based alternative to the heavy, rigid complexities of early Java 2 Enterprise Edition (J2EE).
+              </p>
+              <ul class="card-key-list">
+                <li><strong>Plumbing Abstraction:</strong> Handles infrastructure (database connections, transactions, security).</li>
+                <li><strong>Business Logic Focus:</strong> Developers focus 100% on business domain logic.</li>
+              </ul>
+            </div>
+
+            <div class="spacious-card">
+              <div class="card-heading">
+                <span class="card-num-badge">2</span>
+                <span>The Evolution: Spring Boot</span>
+              </div>
+              <p class="card-description">
+                While classic Spring offered immense flexibility, configuring it required large amounts of complex XML ("Configuration Hell").
+              </p>
+              <ul class="card-key-list">
+                <li><strong>Sits On Top:</strong> Spring Boot does <em>not</em> replace Spring; it builds on top of it.</li>
+                <li><strong>Opinionated Defaults:</strong> Auto-configuration, embedded Tomcat, starter dependencies.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right Column: Tabbed Diagram / Code -->
+          <div class="diagram-frame">
+            <div class="frame-tabs">
+              <button class="frame-tab active" data-target="diagram">📊 Architecture</button>
+              <button class="frame-tab" data-target="code">⌨️ Code</button>
+            </div>
+            <div class="frame-panel active" data-panel="diagram">
+              <img src="assets/diagrams/spring_evolution_timeline.svg" alt="Spring Evolution Timeline">
+              <div class="diagram-caption-text">Architectural Evolution: 2000 (J2EE EJB) &rarr; 2003 (Spring 1.0) &rarr; 2014+ (Spring Boot 3.x)</div>
+            </div>
+            <div class="frame-panel" data-panel="code">
+              <div class="code-editor">
+                <div class="code-editor-header">
+                  <div class="code-dots"><span></span><span></span><span></span></div>
+                  <span class="code-filename">Application.java</span>
+                </div>
+                <pre class="code-body"><code><span class="cm">// 🔴 Legacy Spring: Verbose XML Config</span>
+<span class="tag">&lt;bean</span> <span class="attr">id=</span><span class="str">"userService"</span>
+      <span class="attr">class=</span><span class="str">"com.app.UserService"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;property</span> <span class="attr">name=</span><span class="str">"repo"</span>
+            <span class="attr">ref=</span><span class="str">"userRepo"</span> <span class="tag">/&gt;</span>
+<span class="tag">&lt;/bean&gt;</span>
+
+<span class="cm">// 🟢 Modern Spring Boot: Zero XML</span>
+<span class="ann">@SpringBootApplication</span>
+<span class="kw">public class</span> <span class="cls">Application</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
+        <span class="cls">SpringApplication</span>.<span class="fn">run</span>(
+            <span class="cls">Application</span>.<span class="kw">class</span>, args);
+    }
+}</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ====================================================================
+           SLIDE 3: INVERSION OF CONTROL & CONTAINER (SPACIOUS & CLEAN)
+           ==================================================================== -->
+      <section class="slide" id="slide2">
+        <div class="slide-header-bar">
+          <div class="slide-title-group">
+            <h2>Inversion of Control (IoC) &amp; The Spring Container</h2>
+            <p>Flipping responsibility from application code to the framework core (Lesson 2 • TPK 54)</p>
+          </div>
+          <div class="slide-header-actions">
+            <button class="subslide-zoom-btn trigger-deep-dive">
+              <span>Deep Dive &amp; Lifecycle</span>
+              <kbd>D</kbd>
+            </button>
+            <span class="slide-badge-num">03 / 05</span>
+          </div>
+        </div>
+
+        <div class="slide-columns-grid">
+          <!-- Left Column: Spacious Concepts -->
+          <div class="concept-cards-column">
+            <div class="spacious-card">
+              <div class="card-heading">
+                <span class="card-num-badge">1</span>
+                <span>The Inversion of Control Paradigm</span>
+              </div>
+              <p class="card-description">
+                In traditional programming, application code manually controls object creation with <code style="color: #be123c;">new Service()</code>.
+              </p>
+              <ul class="card-key-list">
+                <li><strong>Control Inversion:</strong> Control is handed over from your code to the framework core.</li>
+                <li><strong>The Hollywood Rule:</strong> <em>"Don't call us, we'll call you."</em> The container controls execution.</li>
+              </ul>
+            </div>
+
+            <div class="spacious-card">
+              <div class="card-heading">
+                <span class="card-num-badge">2</span>
+                <span>The IoC Container &amp; Spring Beans</span>
+              </div>
+              <p class="card-description">
+                You hand object creation, configuration, and wiring over to the <strong>IoC Container</strong> (<code style="color: var(--spring-dark); font-weight: 700;">ApplicationContext</code>).
+              </p>
+              <ul class="card-key-list">
+                <li><strong>Managed Beans:</strong> Objects that the container creates, wires, and manages throughout their lifecycle.</li>
+                <li><strong>Default Scope:</strong> <strong>Singleton</strong> (one shared instance per container).</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right Column: Tabbed Diagram / Code -->
+          <div class="diagram-frame">
+            <div class="frame-tabs">
+              <button class="frame-tab active" data-target="diagram">📊 Architecture</button>
+              <button class="frame-tab" data-target="code">⌨️ Code</button>
+            </div>
+            <div class="frame-panel active" data-panel="diagram">
+              <img src="assets/diagrams/spring_ioc_architecture.svg" alt="IoC Container Architecture">
+              <div class="diagram-caption-text">Spring IoC Container: POJO Classes + Metadata &rarr; Container Brain &rarr; Configured Beans</div>
+            </div>
+            <div class="frame-panel" data-panel="code">
+              <div class="code-editor">
+                <div class="code-editor-header">
+                  <div class="code-dots"><span></span><span></span><span></span></div>
+                  <span class="code-filename">AppConfig.java</span>
+                </div>
+                <pre class="code-body"><code><span class="ann">@Configuration</span>
+<span class="kw">public class</span> <span class="cls">AppConfig</span> {
+
+    <span class="ann">@Bean</span>
+    <span class="kw">public</span> <span class="cls">UserService</span> <span class="fn">userService</span>() {
+        <span class="kw">return new</span> <span class="cls">UserService</span>(<span class="fn">userRepo</span>());
+    }
+
+    <span class="ann">@Bean</span>
+    <span class="kw">public</span> <span class="cls">UserRepository</span> <span class="fn">userRepo</span>() {
+        <span class="kw">return new</span> <span class="cls">UserRepository</span>();
+    }
+}
+<span class="cm">// Bootstrap the IoC Container</span>
+<span class="kw">var</span> ctx = <span class="kw">new</span> <span class="cls">AnnotationConfigApplicationContext</span>(
+        <span class="cls">AppConfig</span>.<span class="kw">class</span>);
+<span class="kw">var</span> svc = ctx.<span class="fn">getBean</span>(<span class="cls">UserService</span>.<span class="kw">class</span>);</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ====================================================================
+           SLIDE 4: DEPENDENCY INJECTION & AOP (SPACIOUS & CLEAN)
+           ==================================================================== -->
+      <section class="slide" id="slide3">
+        <div class="slide-header-bar">
+          <div class="slide-title-group">
+            <h2>Dependency Injection (DI) &amp; Aspect-Oriented Programming (AOP)</h2>
+            <p>Loose coupling, clean architecture, and cross-cutting concern isolation (Lesson 2 • TPK 54)</p>
+          </div>
+          <div class="slide-header-actions">
+            <button class="subslide-zoom-btn trigger-deep-dive">
+              <span>Deep Dive &amp; Testing</span>
+              <kbd>D</kbd>
+            </button>
+            <span class="slide-badge-num">04 / 05</span>
+          </div>
+        </div>
+
+        <div class="slide-columns-grid">
+          <!-- Left Column: Spacious Concepts -->
+          <div class="concept-cards-column">
+            <div class="spacious-card">
+              <div class="card-heading">
+                <span class="card-num-badge">1</span>
+                <span>Dependency Injection (DI)</span>
+              </div>
+              <p class="card-description">
+                A design pattern where objects receive their dependencies from an external source rather than creating them directly.
+              </p>
+              <ul class="card-key-list">
+                <li><strong>Constructor Injection:</strong> Best practice with <code style="font-family: monospace;">final</code> fields for immutability.</li>
+                <li><strong>Loose Coupling:</strong> Enables isolated unit testing with Mockito without databases.</li>
+                <li><strong>Stereotypes:</strong> <code style="color: var(--spring-dark);">@Component</code>, <code style="color: var(--spring-dark);">@Service</code>, <code style="color: var(--spring-dark);">@Repository</code>, <code style="color: var(--spring-dark);">@RestController</code>.</li>
+              </ul>
+            </div>
+
+            <div class="spacious-card">
+              <div class="card-heading">
+                <span class="card-num-badge">2</span>
+                <span>Aspect-Oriented Programming (AOP)</span>
+              </div>
+              <p class="card-description">
+                Isolates repetitive, system-wide tasks (Logging, Security, Transactions) so they don't clutter main business logic.
+              </p>
+              <ul class="card-key-list">
+                <li><strong>Write Once:</strong> Encapsulates infrastructure concerns in a central <code style="color: var(--spring-dark);">@Aspect</code>.</li>
+                <li><strong>Auto Injection:</strong> Framework automatically injects advice (<code style="color: var(--spring-dark);">@Around</code>, <code style="color: var(--spring-dark);">@Before</code>) via runtime proxies.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right Column: Tabbed Diagram / Code -->
+          <div class="diagram-frame">
+            <div class="frame-tabs">
+              <button class="frame-tab active" data-target="diagram">📊 Architecture</button>
+              <button class="frame-tab" data-target="code">⌨️ Code</button>
+            </div>
+            <div class="frame-panel active" data-panel="diagram">
+              <img src="assets/diagrams/aop_cross_cutting.svg" alt="AOP Cross-Cutting Concerns">
+              <div class="diagram-caption-text">AOP: Cross-cutting layers (Logging, Security, Transactions) slicing across service layers</div>
+            </div>
+            <div class="frame-panel" data-panel="code">
+              <div class="code-editor">
+                <div class="code-editor-header">
+                  <div class="code-dots"><span></span><span></span><span></span></div>
+                  <span class="code-filename">OrderService.java</span>
+                </div>
+                <pre class="code-body"><code><span class="ann">@Service</span>
+<span class="kw">public class</span> <span class="cls">OrderService</span> {
+    <span class="kw">private final</span> <span class="cls">OrderRepository</span> repo;
+
+    <span class="cm">// ✅ Constructor Injection (Best Practice)</span>
+    <span class="kw">public</span> <span class="fn">OrderService</span>(<span class="cls">OrderRepository</span> repo) {
+        <span class="kw">this</span>.repo = repo;
+    }
+
+    <span class="kw">public</span> <span class="cls">Order</span> <span class="fn">process</span>(<span class="cls">Order</span> order) {
+        <span class="kw">return</span> repo.<span class="fn">save</span>(order);
+    }
+}
+<span class="cm">// AOP auto-injects @Around logging</span>
+<span class="cm">// without modifying this class! 🎯</span></code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ====================================================================
+           SLIDE 5: THANK YOU SLIDE (MINIMALIST, BOLD, ELEGANT)
+           Belal Soliman FIRST, then Youssef Hassan, Side-by-Side BOLD!
+           ==================================================================== -->
+      <section class="slide" id="slide4">
+        <div class="thankyou-container">
+          <div class="thankyou-badge">
+            <span>🌱 Spring Framework &amp; Spring Boot</span>
+          </div>
+
+          <h1 class="thankyou-heading">
+            Thank <span>You!</span>
+          </h1>
+
+          <p class="thankyou-message">
+            Thank you for your time, attention, and dedication to enterprise Java development excellence.
+          </p>
+
+          <!-- Presenters Signature Box: Belal FIRST, then Youssef, BOLD! -->
+          <div class="thankyou-team-box">
+            <span class="thankyou-team-label">Presented In Pairs By</span>
+            <div class="thankyou-names-row">
+              <span>Belal Soliman</span>
+              <span class="ampersand">&amp;</span>
+              <span>Youssef Hassan</span>
+            </div>
+            <span class="thankyou-school-tag">NTG Applied Technology Schools • Unit 13: Advanced Software Development</span>
+          </div>
+
+          <div style="margin-top: 24px;">
+            <button class="subslide-zoom-btn trigger-deep-dive">
+              <span>Master Summary &amp; Spring Tools 4</span>
+              <kbd>D</kbd>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+
+  <!-- ========================================================================
+       DEEP-DIVE MODAL ("SLIDE WITHIN A SLIDE" ZOOM ON ENTER)
+       Clean semantic HTML panels (No raw HTML strings dumped into JS)
+       ======================================================================== -->
+  <div class="deep-dive-overlay" id="deepDiveOverlay">
+    <div class="deep-dive-modal-card">
+      <div class="deep-dive-card-header">
+        <div class="deep-dive-header-title">
+          <span class="deep-dive-tag" id="deepDiveTag">Deep Dive</span>
+          <h3 class="deep-dive-card-title" id="deepDiveModalTitle">Curriculum Deep Dive</h3>
+        </div>
+        <button class="deep-dive-close-btn" id="btnCloseDeepDive" title="Close (Esc)">✕</button>
+      </div>
+
+      <div class="deep-dive-card-body">
+        <!-- Panel 0: Slide 1 Deep Dive -->
+        <div class="deep-dive-panel active" id="deepDive-0">
+          <h3>NTG ATS - Unit 13: Advanced Software Development</h3>
+          <p style="margin: 12px 0 20px; color: var(--text-body); line-height: 1.6;">
+            This training unit prepares learners to architect, configure, and deploy enterprise applications using the Spring ecosystem. The curriculum transitions students from basic OOP to enterprise-grade decoupled component architectures.
+          </p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
+            <div style="background: #f8fafc; border: 1.5px solid var(--border-line); border-radius: 14px; padding: 20px;">
+              <h4 style="color: var(--spring-dark); font-size: 15px; margin-bottom: 10px;">TPK 52: Overview of Spring Framework</h4>
+              <ul style="padding-left: 20px; font-size: 13.5px; color: var(--text-body); line-height: 1.7;">
+                <li>Understanding the enterprise definition of Spring</li>
+                <li>Origins: Rod Johnson &amp; Java 2 Enterprise Edition (J2EE) critique</li>
+                <li>The evolution to Spring Boot: eliminating XML configuration hell</li>
+              </ul>
+            </div>
+            <div style="background: #f8fafc; border: 1.5px solid var(--border-line); border-radius: 14px; padding: 20px;">
+              <h4 style="color: var(--spring-dark); font-size: 15px; margin-bottom: 10px;">TPK 54: Core Concepts &amp; Tooling</h4>
+              <ul style="padding-left: 20px; font-size: 13.5px; color: var(--text-body); line-height: 1.7;">
+                <li>Inversion of Control (IoC) Container &amp; Spring Beans</li>
+                <li>Dependency Injection (DI) design patterns &amp; loose coupling</li>
+                <li>Aspect-Oriented Programming (AOP) for cross-cutting concerns</li>
+                <li>Stereotype Annotations &amp; Spring Tools 4 IDE integration</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 1: Slide 2 Deep Dive -->
+        <div class="deep-dive-panel" id="deepDive-1">
+          <h3>Architectural Comparison: J2EE vs. Spring Classic vs. Spring Boot</h3>
+          <p style="color: var(--text-muted); font-size: 13.5px; margin: 8px 0 16px;">
+            How enterprise Java progressed over two decades from heavy monolithic application servers to sub-second cloud-native deployments.
+          </p>
+          <table class="presentation-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>Early J2EE (EJB 2.x)</th>
+                <th>Spring Framework 1.x-3.x</th>
+                <th>Modern Spring Boot 3.x</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Configuration</strong></td>
+                <td>Heavy XML deployment descriptors (`ejb-jar.xml`)</td>
+                <td>Large XML bean files (`applicationContext.xml`) or JavaConfig</td>
+                <td><strong>Zero-XML</strong>: Convention-over-configuration &amp; auto-config</td>
+              </tr>
+              <tr>
+                <td><strong>Deployment</strong></td>
+                <td>Heavy standalone app servers (WebLogic, WebSphere)</td>
+                <td>External Servlet Containers (Tomcat WAR deployment)</td>
+                <td><strong>Embedded Container</strong>: Self-contained Fat JAR (`java -jar app.jar`)</td>
+              </tr>
+              <tr>
+                <td><strong>Dependencies</strong></td>
+                <td>Manual library JAR management, classpath conflicts</td>
+                <td>Maven/Gradle with granular dependencies</td>
+                <td><strong>Curated Starters</strong> (`spring-boot-starter-web`, etc.)</td>
+              </tr>
+              <tr>
+                <td><strong>Observability</strong></td>
+                <td>Complex proprietary vendor management tools</td>
+                <td>Custom JMX beans and manual health checks</td>
+                <td><strong>Spring Boot Actuator</strong>: Built-in `/health`, `/metrics`</td>
+              </tr>
+              <tr>
+                <td><strong>Developer Speed</strong></td>
+                <td>Extremely slow (redeploy took several minutes)</td>
+                <td>Moderate (fast tests, but XML maintenance overhead)</td>
+                <td><strong>Blazing fast</strong>: Instant boot, devtools hot reload</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Panel 2: Slide 3 Deep Dive -->
+        <div class="deep-dive-panel" id="deepDive-2">
+          <h3>The 7-Step Spring Bean Lifecycle &amp; Scopes</h3>
+          <p style="color: var(--text-muted); font-size: 13.5px; margin: 8px 0 16px;">
+            How the Spring IoC Container turns plain classes into managed, proxy-enhanced enterprise beans:
+          </p>
+          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px;">
+            <div style="background: #f8fafc; border: 1px solid var(--border-line); border-radius: 10px; padding: 14px;">
+              <span style="font-size: 11px; font-weight: 800; color: var(--spring-green);">STEP 1</span>
+              <h4 style="font-size: 13.5px; margin: 4px 0;">Instantiation</h4>
+              <p style="font-size: 12px; color: var(--text-muted);">Calls constructor via Java reflection</p>
+            </div>
+            <div style="background: #f8fafc; border: 1px solid var(--border-line); border-radius: 10px; padding: 14px;">
+              <span style="font-size: 11px; font-weight: 800; color: var(--spring-green);">STEP 2</span>
+              <h4 style="font-size: 13.5px; margin: 4px 0;">Populate Properties</h4>
+              <p style="font-size: 12px; color: var(--text-muted);">Injects dependencies via Constructor/Setter</p>
+            </div>
+            <div style="background: #f8fafc; border: 1px solid var(--border-line); border-radius: 10px; padding: 14px;">
+              <span style="font-size: 11px; font-weight: 800; color: var(--spring-green);">STEP 3</span>
+              <h4 style="font-size: 13.5px; margin: 4px 0;">BeanNameAware</h4>
+              <p style="font-size: 12px; color: var(--text-muted);">Hands bean reference to container context</p>
+            </div>
+            <div style="background: #f8fafc; border: 1px solid var(--border-line); border-radius: 10px; padding: 14px;">
+              <span style="font-size: 11px; font-weight: 800; color: var(--spring-green);">STEP 4</span>
+              <h4 style="font-size: 13.5px; margin: 4px 0;">PostProcess Before</h4>
+              <p style="font-size: 12px; color: var(--text-muted);">BeanPostProcessor before initialization</p>
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px;">
+            <div style="background: var(--spring-light); border: 1.5px solid var(--spring-border); border-radius: 10px; padding: 14px;">
+              <span style="font-size: 11px; font-weight: 800; color: var(--spring-dark);">STEP 5</span>
+              <h4 style="font-size: 13.5px; margin: 4px 0; color: var(--spring-dark);">@PostConstruct</h4>
+              <p style="font-size: 12px; color: var(--spring-dark);">Custom initialization and cache warmups</p>
+            </div>
+            <div style="background: #f8fafc; border: 1px solid var(--border-line); border-radius: 10px; padding: 14px;">
+              <span style="font-size: 11px; font-weight: 800; color: var(--spring-green);">STEP 6</span>
+              <h4 style="font-size: 13.5px; margin: 4px 0;">PostProcess After</h4>
+              <p style="font-size: 12px; color: var(--text-muted);">Wraps with AOP dynamic proxies</p>
+            </div>
+            <div style="background: var(--spring-light); border: 1.5px solid var(--spring-border); border-radius: 10px; padding: 14px;">
+              <span style="font-size: 11px; font-weight: 800; color: var(--spring-dark);">STEP 7</span>
+              <h4 style="font-size: 13.5px; margin: 4px 0; color: var(--spring-dark);">Bean Ready &amp; Destroy</h4>
+              <p style="font-size: 12px; color: var(--spring-dark);">Serves traffic until shutdown (@PreDestroy)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: Slide 4 Deep Dive -->
+        <div class="deep-dive-panel" id="deepDive-3">
+          <h3>Unit Testing with Dependency Injection &amp; Mockito</h3>
+          <p style="color: var(--text-muted); font-size: 13.5px; margin: 8px 0 16px;">
+            Because dependencies are passed into constructors, testing requires 0 seconds of server startup and zero real database connections:
+          </p>
+          <pre style="background: #1e1e2e; color: #cdd6f4; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.6; padding: 20px; border-radius: 12px; overflow-x: auto;"><code><span class="ann">@ExtendWith</span>(<span class="cls">MockitoExtension</span>.<span class="kw">class</span>)
+<span class="kw">class</span> <span class="cls">OrderServiceTest</span> {
+
+    <span class="ann">@Mock</span>
+    <span class="kw">private</span> <span class="cls">OrderRepository</span> orderRepository;
+
+    <span class="ann">@InjectMocks</span>
+    <span class="kw">private</span> <span class="cls">OrderService</span> orderService;
+
+    <span class="ann">@Test</span>
+    <span class="kw">void</span> <span class="fn">shouldSaveOrderSuccessfully</span>() {
+        <span class="cm">// Given</span>
+        <span class="cls">Order</span> mockOrder = <span class="kw">new</span> <span class="cls">Order</span>(101L, <span class="str">"Belal &amp; Youssef"</span>, 250.0);
+        <span class="cls">Mockito</span>.<span class="fn">when</span>(orderRepository.<span class="fn">save</span>(mockOrder)).<span class="fn">thenReturn</span>(mockOrder);
+
+        <span class="cm">// When</span>
+        <span class="cls">Order</span> result = orderService.<span class="fn">process</span>(mockOrder);
+
+        <span class="cm">// Then</span>
+        <span class="cls">Assertions</span>.<span class="fn">assertNotNull</span>(result);
+        <span class="cls">Mockito</span>.<span class="fn">verify</span>(orderRepository, <span class="cls">Mockito</span>.<span class="fn">times</span>(1)).<span class="fn">save</span>(mockOrder);
+    }
+}</code></pre>
+        </div>
+
+        <!-- Panel 4: Slide 5 Deep Dive -->
+        <div class="deep-dive-panel" id="deepDive-4">
+          <h3>Unit 13 Master Summary Matrix &amp; Spring Tools 4</h3>
+          <p style="color: var(--text-muted); font-size: 13.5px; margin: 8px 0 16px;">
+            The core four pillars studied in our NTG ATS curriculum, as covered in Lesson 1 &amp; Lesson 2:
+          </p>
+          <table class="presentation-table">
+            <thead>
+              <tr>
+                <th>Concept</th>
+                <th>What It Is</th>
+                <th>Core Benefit to Developers</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>IoC Container</strong></td>
+                <td>The core brain (ApplicationContext) managing object lifecycles.</td>
+                <td>Centralizes application setup and eliminates manual object instantiation.</td>
+              </tr>
+              <tr>
+                <td><strong>Dependency Injection</strong></td>
+                <td>Supplying required objects into a class rather than letting it create them.</td>
+                <td>Eliminates tight coupling, making unit testing and maintenance effortless.</td>
+              </tr>
+              <tr>
+                <td><strong>Aspect-Oriented Programming (AOP)</strong></td>
+                <td>Separating infrastructure concerns (logging, security, transactions) from business code.</td>
+                <td>Eliminates massive code duplication across classes with centralized aspects.</td>
+              </tr>
+              <tr>
+                <td><strong>Stereotype Annotations</strong></td>
+                <td>Metadata tags directly in Java code (@Service, @Repository, @RestController).</td>
+                <td>Replaces complex XML files with intuitive, self-documenting configurations.</td>
+              </tr>
+              <tr>
+                <td><strong>Spring Tools 4</strong></td>
+                <td>Next-generation IDE tooling (Eclipse STS, VS Code, Cursor).</td>
+                <td>Deep Spring code navigation, live runtime process inspection, and AI context.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ========================================================================
+       SPEAKER NOTES DRAWER (PRESS 'N') - Arabic Presenter Script
+       ======================================================================== -->
+  <aside class="notes-drawer" id="notesDrawer">
+    <div class="notes-drawer-header">
+      <h4 style="font-size: 14px; font-weight: 800; color: var(--text-title);">🎙️ سكريبت المقدّم</h4>
+      <button class="deep-dive-close-btn" id="btnCloseNotes">✕</button>
+    </div>
+    <div class="notes-drawer-body">
+      <!-- Notes 0: Slide 1 -->
+      <div class="speaker-slide-notes active" id="notes-0">
+        <div class="notes-slide-title">سلايد ١: الغلاف والعنوان</div>
+        <div class="notes-presenter-badge">🟢 بلال سليمان — يبدأ</div>
+        <div class="notes-arabic-box">
+          <p>السلام عليكم ورحمة الله وبركاته، أهلاً بيكم جميعاً.</p>
+          <p>أنا <strong>بلال سليمان</strong> ومعايا زميلي <strong>يوسف حسن</strong>، وإحنا النهارده هنقدّم عرض تقديمي عن <strong>الوحدة ١٣: تطوير البرمجيات المتقدم</strong> — وهي بتتكلم عن <strong>Spring Framework</strong> و <strong>Spring Boot</strong>.</p>
+          <p>هنغطّي المفاهيم الأساسية اللي درسناها: إيه هو Spring، إزاي اتطوّر لـ Spring Boot، ومبادئ زي IoC و DI و AOP والأدوات.</p>
+        </div>
+        <div class="notes-key-cue">
+          💡 <strong>ملحوظة:</strong> اضغط <kbd>→</kbd> أو <kbd>Enter</kbd> للانتقال للسلايد التاني. اضغط <kbd>D</kbd> لفتح التفاصيل الإضافية.
+        </div>
+      </div>
+
+      <!-- Notes 1: Slide 2 -->
+      <div class="speaker-slide-notes" id="notes-1">
+        <div class="notes-slide-title">سلايد ٢: نظرة عامة والتطوّر لـ Spring Boot</div>
+        <div class="notes-presenter-badge">🔵 يوسف حسن — يُكمل</div>
+        <div class="notes-arabic-box">
+          <p>طيب خلّونا نفهم ليه Spring موجود أصلاً.</p>
+          <p>قبل Spring، كان فيه حاجة اسمها <strong>J2EE</strong> و <strong>Enterprise Java Beans (EJB)</strong> — ودي كانت معقّدة جداً، كود كتير، ملفات XML ضخمة، والـ deployment كان بيـاخد وقت طويل.</p>
+          <p>في سنة <strong>٢٠٠٣</strong>، <strong>Rod Johnson</strong> عمل Spring Framework كبديل أبسط — الفكرة إنك تشتغل بـ <strong>Plain Java Objects (POJOs)</strong> والـ Framework يتولّى البنية التحتية.</p>
+          <p>بعد كده في <strong>٢٠١٤</strong>، ظهر <strong>Spring Boot</strong> اللي حلّ مشكلة الـ XML Configuration بإنه بيوفّر <strong>إعدادات افتراضية ذكية</strong>، <strong>Starter Dependencies</strong>، و <strong>Embedded Tomcat Server</strong> — يعني تقدر تشغّل الـ application بأمر واحد: <code>java -jar app.jar</code></p>
+        </div>
+        <div class="notes-key-cue">
+          📊 لو عايز تعرض مقارنة مفصّلة بين J2EE و Spring و Boot → اضغط <kbd>D</kbd> لفتح الـ Deep Dive.
+        </div>
+      </div>
+
+      <!-- Notes 2: Slide 3 -->
+      <div class="speaker-slide-notes" id="notes-2">
+        <div class="notes-slide-title">سلايد ٣: عكس التحكم (IoC) وحاوية Spring</div>
+        <div class="notes-presenter-badge">🟢 بلال سليمان — يُكمل</div>
+        <div class="notes-arabic-box">
+          <p>دلوقتي هنتكلم عن أهم مبدأ في Spring وهو <strong>Inversion of Control (IoC)</strong> — يعني <strong>عكس التحكّم</strong>.</p>
+          <p>في الكود التقليدي، الـ class بتاعك هو اللي بيعمل <code>new DatabaseService()</code> — يعني هو اللي بيتحكّم في إنشاء الـ objects.</p>
+          <p>لكن في Spring، الموضوع <strong>بيتقلب</strong>: الـ <strong>Framework</strong> هو اللي بيعمل الـ objects وبيديهالك جاهزة. ده اسمه <strong>IoC Container</strong> — واللي بنسمّيه <code>ApplicationContext</code>.</p>
+          <p>الـ Objects اللي الـ Container بيديرها دي اسمها <strong>Spring Beans</strong> — ودي مش beans عادية، دي objects الـ framework بيعملها، بيربطها ببعض، وبيدير دورة حياتها من الإنشاء للتدمير.</p>
+        </div>
+        <div class="notes-key-cue">
+          🔄 اضغط <kbd>D</kbd> لعرض الـ ٧ خطوات في دورة حياة الـ Spring Bean والفرق بين Singleton و Prototype scope.
+        </div>
+      </div>
+
+      <!-- Notes 3: Slide 4 -->
+      <div class="speaker-slide-notes" id="notes-3">
+        <div class="notes-slide-title">سلايد ٤: حقن التبعيات (DI) والـ AOP</div>
+        <div class="notes-presenter-badge">🔵 يوسف حسن — يُكمل</div>
+        <div class="notes-arabic-box">
+          <p>طيب إزاي الـ IoC Container بيوصّل الـ objects ببعض؟ هنا بييجي دور <strong>Dependency Injection (DI)</strong> — يعني <strong>حقن التبعيات</strong>.</p>
+          <p>بدل ما الـ <code>OrderService</code> يعمل <code>new OrderRepository()</code> بنفسه، الـ Repository بيتحقن فيه عن طريق الـ <strong>Constructor</strong> — وده أفضل طريقة لأنه بيخلّي الـ field نوعه <code>final</code> يعني immutable.</p>
+          <p>الميزة الكبيرة: لما تيجي تعمل <strong>Unit Test</strong>، مش محتاج database حقيقي — بتستخدم <strong>Mockito</strong> وبتعمل mock للـ Repository.</p>
+          <p>كمان عندنا <strong>AOP — Aspect-Oriented Programming</strong>: ودي بتعزل الحاجات اللي بتتكرر في كل الـ classes زي <strong>Logging</strong> و <strong>Security</strong> و <strong>Transactions</strong> — بتكتبها مرة واحدة في <code>@Aspect</code> والـ Framework بيحقنها أوتوماتيكي.</p>
+        </div>
+        <div class="notes-key-cue">
+          🧪 اضغط <kbd>D</kbd> لعرض كود JUnit/Mockito كامل يوضّح إزاي الـ DI بتسهّل الـ Testing.
+        </div>
+      </div>
+
+      <!-- Notes 4: Slide 5 -->
+      <div class="speaker-slide-notes" id="notes-4">
+        <div class="notes-slide-title">سلايد ٥: شكراً لكم</div>
+        <div class="notes-presenter-badge">🟢 بلال + 🔵 يوسف — معاً</div>
+        <div class="notes-arabic-box">
+          <p>كده إحنا خلّصنا العرض التقديمي بتاعنا عن <strong>Spring Framework و Spring Boot</strong>.</p>
+          <p>لخّصنا أهم المفاهيم اللي درسناها:</p>
+          <p>• <strong>IoC Container</strong> — الـ Framework بيدير الـ objects<br>
+          • <strong>Dependency Injection</strong> — حقن التبعيات من برّة<br>
+          • <strong>AOP</strong> — فصل الاهتمامات المشتركة<br>
+          • <strong>Spring Tools 4</strong> — أدوات التطوير في Eclipse و VS Code</p>
+          <p><strong>شكراً جزيلاً</strong> على وقتكم واهتمامكم. لو فيه أي أسئلة إحنا جاهزين! 🙏</p>
+        </div>
+        <div class="notes-key-cue">
+          📋 اضغط <kbd>D</kbd> لعرض جدول الملخص النهائي وأدوات Spring Tools 4.
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Keyboard Shortcut Hint Bar -->
+  <div class="shortcut-hint" id="shortcutHint">
+    <span><kbd>←</kbd> <kbd>→</kbd> Navigate</span>
+    <span><kbd>D</kbd> Deep Dive</span>
+    <span><kbd>N</kbd> Notes</span>
+    <span><kbd>F</kbd> Fullscreen</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
