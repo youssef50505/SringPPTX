@@ -1,87 +1,107 @@
-<div align="center">
+# Spring Framework & Spring Boot · Unit 13 Deck
 
-# Spring Framework &amp; Spring Boot · Unit 13 Deck
+[![CI](https://github.com/youssef50505/SringPPTX/actions/workflows/ci.yml/badge.svg)](https://github.com/youssef50505/SringPPTX/actions/workflows/ci.yml)
 
-**A five-slide web presentation on the Spring Framework and Spring Boot, built as a small web app instead of a PowerPoint file.**
+A five-slide web presentation on the Spring Framework and Spring Boot, built as a small web app instead of a PowerPoint file. Unit 13 at NTG Applied Technology Schools.
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-![HTML](https://img.shields.io/badge/HTML5-e34f26)
-![CSS](https://img.shields.io/badge/CSS3-1572b6)
-![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-f7df1e)
-
-<img src="docs/screenshots/cover.png" alt="Cover slide: SPRING Framework and Spring Boot, NTG Applied Technology Schools, Unit 13" width="860">
-
-</div>
+![Cover slide](docs/screenshots/cover.png)
 
 ## What is this?
 
-A slide deck for **Unit 13: Advanced Software Development** at NTG Applied Technology Schools, presented in class. It runs in the browser: one 16:9 stage, five slides, arrow keys to move, a progress bar across the top, and a deep-dive panel plus speaker notes attached to every slide.
-
-The topic is the Spring ecosystem: why it exists, how the container works, and what dependency injection and aspect-oriented programming actually do to your code.
-
-## Slides
+One 16:9 stage, five slides, arrow keys to move, a progress bar across the top, and a deep-dive panel plus speaker notes attached to every slide.
 
 | # | Slide | What it covers |
 |---|-------|----------------|
 | 1 | Cover | Title, school and unit, presenters |
-| 2 | Overview & evolution | From J2EE and classic Spring to Spring Boot, and what each one fixed |
-| 3 | Inversion of Control & the container | Beans, the application context, scopes, the bean lifecycle |
-| 4 | Dependency Injection & AOP | Constructor/setter/field injection, cross-cutting concerns, proxies |
-| 5 | Closing | Summary and the tools a Spring developer uses day to day |
+| 2 | Overview & evolution | From J2EE and classic Spring to Spring Boot |
+| 3 | Inversion of Control & the container | Beans, the application context, scopes, lifecycle |
+| 4 | Dependency Injection & AOP | Constructor/setter/field injection, cross-cutting concerns |
+| 5 | Closing | Summary and the tools a Spring developer uses |
 
-Each slide has two extra layers you can open without leaving it:
+## Controls
 
-- **Deep dive** button: a modal with the material that did not fit on the slide (the 7-step bean lifecycle, unit testing with JUnit and Mockito, the Spring Tools 4 suite, and so on).
-- **Notes** button: a drawer with the speaker notes for that slide.
+| Key | Action |
+|-----|--------|
+| `→` `↓` `Space` `Enter` `PageDown` | Next slide |
+| `←` `↑` `PageUp` `Backspace` | Previous slide |
+| `D` | Deep dive panel for the current slide |
+| `N` | Speaker notes drawer |
+| `F` | Fullscreen |
+| `Esc` | Close the open panel |
 
-## What you can learn from it
-
-- **The Spring concepts themselves.** The deck is written as a study reference, not only as something to read out loud. The deep-dive panels carry the parts a lecture usually skips: why a bean has seven lifecycle steps, what a proxy does to a method call, and how a test wires a class with mocks instead of a container.
-- **How to build a presentation as a web page.** A deck is a list of slides plus one index. `app.js` holds a single `PresentationDeck` class that owns the current slide, moves the progress bar, opens the overlays and binds the keyboard. That is the same shape as any small UI with state.
-- **Diagrams as SVG, not screenshots.** The five diagrams under `assets/diagrams/` are hand-written SVG, so they stay sharp at any projector resolution and their text stays selectable.
-
-## Tech
-
-- HTML5 and CSS3 (custom properties, grid, 3D transforms for the slide transition), no framework and no build step
-- Vanilla JavaScript, one class, no dependencies
-- SVG diagrams, plus PNG/JPEG logos and photos under `assets/images/`
+Every slide also has a URL (`#slide-1` … `#slide-5`), so a link can point at one slide.
 
 ## Run it
 
 ```bash
-git clone https://github.com/youssef50505/SringPPTX.git
-cd SringPPTX
+npm install
+npm run serve      # builds dist/ and serves it on http://localhost:8080
 ```
 
-Then open `index.html` in a browser. A local server is not required, but it is nicer for reloads:
+Or open `index.html` directly; there is no build step needed for development.
+
+## Production build
 
 ```bash
-python3 -m http.server 8000
-# then open http://localhost:8000
+npm ci
+npm run build          # writes dist/
+PORT=8080 npm start    # serves dist/ with gzip, ETag and /healthz
+curl -s localhost:8080/healthz
 ```
 
-Keys: `←` / `→` or `Space` to change slides, `D` for the deep dive, `N` for the notes.
+Current build:
 
-## Project layout
+| File | Source | Built | Gzipped |
+|---|---|---|---|
+| `assets/app.js` | 12,881 | 7,626 | 2,415 |
+| `assets/style.css` | 23,080 | 16,041 | 3,928 |
+| `index.html` | 41,589 | 41,562 | 9,681 |
+| **Total** | **77,550** | **65,229 (−16%)** | **16,024** |
+
+### Docker
+
+```bash
+docker build -t spring-unit13-deck .
+docker run --rm -p 8080:8080 spring-unit13-deck
+```
+
+Multi-stage (`node:22-alpine` builds, `nginx:1.27-alpine` serves) with a `HEALTHCHECK` on `/healthz`.
+
+### Configuration
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `PORT` | `8080` | Listening port |
+| `HOST` | `0.0.0.0` | Bind address |
+
+Copy `.env.example` to `.env`. It lists names only.
+
+## Tests
+
+```bash
+npm test    # 14 tests
+```
+
+`deck-core.js` holds the navigation maths (clamping, next/previous at the ends, progress, deep-dive titles, `#slide-n` parsing) and is tested directly. The rest of the suite checks the page contract: no emoji anywhere in the interface, exactly one `h1`, every image has `alt`, every tab exposes `role="tab"` and `aria-selected`, the deep dive is a labelled modal dialog, no icon-only button is nameless, and the page loads no third-party script or stylesheet.
+
+## Structure
 
 ```
-index.html                 five slides, one section each
-styles.css                 stage, slide layout, overlays, transitions
-app.js                     the deck engine (navigation, progress, overlays)
-assets/diagrams/           five SVG diagrams
-assets/images/             logos and photos used on the slides
-extracted_media/lesson1/   images pulled from the original lesson material
-docs/screenshots/          the screenshot above
+.
+├── index.html        # all five slides, the deep-dive panels and the notes
+├── styles.css        # presentation styling and the 16:9 stage
+├── deck-core.js      # pure navigation helpers (shared with the tests)
+├── app.js            # deck engine: slides, tabs, dialog, keyboard
+├── build.mjs         # production build (esbuild)
+├── server.mjs        # static server with /healthz
+├── tests/deck.test.js
+└── .github/workflows/ci.yml
 ```
-
-## Editing the content
-
-The slides are plain HTML inside `index.html`. Add a `<section class="slide" id="slideN">`, then update `totalSlides` and the `deepDiveTitles` array at the top of `app.js`. Nothing else needs to change.
 
 ## Author
 
-Youssef Hassan
+Youssef Hassan.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE).
