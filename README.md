@@ -1,6 +1,6 @@
 <div align="center">
 
-# Spring Framework &amp; Spring Boot — Unit 13 Deck
+# Spring Framework &amp; Spring Boot · Unit 13 Deck
 
 **A five-slide web presentation on the Spring Framework and Spring Boot, built as a small web app instead of a PowerPoint file.**
 
