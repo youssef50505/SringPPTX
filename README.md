@@ -53,10 +53,10 @@ Current build:
 
 | File | Source | Built | Gzipped |
 |---|---|---|---|
-| `assets/app.js` | 12,881 | 7,626 | 2,415 |
+| `assets/app.js` | 13,181 | 7,727 | 2,437 |
 | `assets/style.css` | 23,080 | 16,041 | 3,928 |
-| `index.html` | 41,589 | 41,562 | 9,681 |
-| **Total** | **77,550** | **65,229 (−16%)** | **16,024** |
+| `index.html` | 41,614 | 41,587 | 9,687 |
+| **Total** | **77,875** | **65,355 (−16%)** | **16,052** |
 
 ### Docker
 
@@ -79,10 +79,10 @@ Copy `.env.example` to `.env`. It lists names only.
 ## Tests
 
 ```bash
-npm test    # 14 tests
+npm test    # 15 tests
 ```
 
-`deck-core.js` holds the navigation maths (clamping, next/previous at the ends, progress, deep-dive titles, `#slide-n` parsing) and is tested directly. The rest of the suite checks the page contract: no emoji anywhere in the interface, exactly one `h1`, every image has `alt`, every tab exposes `role="tab"` and `aria-selected`, the deep dive is a labelled modal dialog, no icon-only button is nameless, and the page loads no third-party script or stylesheet.
+`deck-core.js` holds the navigation maths (clamping, next/previous at the ends, progress, deep-dive titles, `#slide-n` parsing) and is tested directly. The rest of the suite checks the page contract: no emoji anywhere in the interface, exactly one `h1`, every image has `alt`, every tab exposes `role="tab"` and `aria-selected`, the deep dive is a labelled modal dialog, the closed notes drawer is inert and hidden from assistive technology, no icon-only button is nameless, and the page loads no third-party script or stylesheet.
 
 ## Structure
 

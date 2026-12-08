@@ -297,6 +297,13 @@
     this.isNotesOpen = forceState !== undefined ? forceState : !this.isNotesOpen;
     this.notesDrawer.classList.toggle("open", this.isNotesOpen);
     this.notesDrawer.setAttribute("aria-hidden", String(!this.isNotesOpen));
+    // The drawer is parked off-screen rather than display:none, so without inert its
+    // close button stays in the tab order while nobody can see it.
+    if (this.isNotesOpen) {
+      this.notesDrawer.removeAttribute("inert");
+    } else {
+      this.notesDrawer.setAttribute("inert", "");
+    }
   };
 
   PresentationDeck.prototype.toggleFullscreen = function () {

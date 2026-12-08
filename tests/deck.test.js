@@ -89,6 +89,19 @@ test("icon-only buttons are named", () => {
   assert.match(html, /id="btnCloseDeepDive"[^>]*aria-label="/);
 });
 
+test("the closed notes drawer is out of the tab order and hidden from assistive technology", () => {
+  const drawer = html.match(/<aside class="notes-drawer"[^>]*>/);
+  assert.ok(drawer, "expected the notes drawer markup");
+  const tag = drawer[0];
+  assert.match(tag, /aria-hidden="true"/, "a closed drawer must be hidden from assistive technology: " + tag);
+  assert.match(tag, /\binert\b/, "a closed drawer must be inert, or its close button stays tabbable while it is off-screen: " + tag);
+
+  const engine = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
+  const toggle = engine.match(/prototype\.toggleNotes = function[\s\S]*?\n  \};/);
+  assert.ok(toggle, "expected the notes toggle in app.js");
+  assert.match(toggle[0], /inert/, "toggling the drawer must add and remove inert, not only the open class");
+});
+
 test("the page loads no third-party script or stylesheet", () => {
   assert.doesNotMatch(html, /<script[^>]+src="https?:\/\//);
   assert.doesNotMatch(html, /<link[^>]+href="https?:\/\//);
